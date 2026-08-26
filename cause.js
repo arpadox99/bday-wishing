@@ -1,4 +1,20 @@
+// ===============================
+// BACKSOUND
+// ===============================
+const bgMusic = new Audio("./lagu.mp3");
+bgMusic.loop = true;
+bgMusic.volume = 0.5;
+
+// Coba autoplay saat halaman dibuka
+window.addEventListener("load", () => {
+  bgMusic.play().catch(() => {
+    console.log("Autoplay diblokir browser, akan mulai setelah klik.");
+  });
+});
+
+// ===============================
 // Reasons database
+// ===============================
 const reasons = [
   {
     text: "Semoga ke depannya usi selalu dikelilingi hal-hal baik, dipertemukan dengan orang-orang yang tulus, dan diberikan banyak alasan untuk tersenyum setiap hari. ❤️ ",
@@ -22,13 +38,17 @@ const reasons = [
   },
 ];
 
+// ===============================
 // State management
+// ===============================
 let currentReasonIndex = 0;
 const reasonsContainer = document.getElementById("reasons-container");
 const shuffleButton = document.querySelector(".shuffle-button");
 let isTransitioning = false;
 
-// Create reason card with gif
+// ===============================
+// Create reason card with GIF
+// ===============================
 function createReasonCard(reason, index) {
   const card = document.createElement("div");
   card.className = "reason-card";
@@ -62,7 +82,9 @@ function createReasonCard(reason, index) {
   return card;
 }
 
+// ===============================
 // Display new reason
+// ===============================
 function displayNewReason() {
   if (isTransitioning) return;
   isTransitioning = true;
@@ -98,8 +120,15 @@ function displayNewReason() {
   }
 }
 
+// ===============================
 // Initialize button click
+// ===============================
 shuffleButton.addEventListener("click", () => {
+  // Mulai backsound jika autoplay sebelumnya diblokir browser
+  if (bgMusic.paused) {
+    bgMusic.play().catch(() => {});
+  }
+
   gsap.to(shuffleButton, {
     scale: 0.9,
     duration: 0.1,
@@ -110,7 +139,9 @@ shuffleButton.addEventListener("click", () => {
   displayNewReason();
 });
 
+// ===============================
 // Floating elements function
+// ===============================
 function createFloatingElement() {
   const elements = ["🌸", "✨", "💖", "🦋", "⭐", "🎂", "💐", "🎉", "🎁"];
 
@@ -132,16 +163,7 @@ function createFloatingElement() {
   });
 }
 
-// // Custom cursor
-// const cursor = document.querySelector(".custom-cursor");
-
-// document.addEventListener("mousemove", (e) => {
-//   gsap.to(cursor, {
-//     x: e.clientX - 15,
-//     y: e.clientY - 15,
-//     duration: 0.2,
-//   });
-// });
-
+// ===============================
 // Create initial floating elements
+// ===============================
 setInterval(createFloatingElement, 2000);
